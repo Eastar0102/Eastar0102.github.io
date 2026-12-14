@@ -512,9 +512,9 @@ dialog::backdrop{background:rgba(22,32,44,.45);backdrop-filter:blur(3px)}
         <div class="body">
           <div class="cat">PERSONAL / TRAINING TOOL · ALPHA</div>
           <h3>학습 스튜디오</h3>
-          <div class="tag-line">녹음만 넣으면, 내 목소리 모델이 나오는 앱.</div>
-          <div class="desc">TTS·STT·LLM 오픈소스 모델을 비전문가도 고르기 → 다듬기 → 학습 → 써보기 4단계로 파인튜닝하는 데스크톱 앱. GPT-SoVITS, Whisper LoRA, Qwen3·Gemma 3 QLoRA를 같은 흐름으로 묶었습니다.</div>
-          <div class="desc">학습이 끝나면 중간 결과마다 안 쓴 문장을 읽혀 발음 오류와 목소리 유사도를 재고, 과적합된 마지막 결과 대신 더 나은 체크포인트를 추천합니다.</div>
+          <div class="tag-line">내 데이터로 목소리·받아쓰기·말투 모델을 만드는 앱.</div>
+          <div class="desc">녹음으로 내 목소리 TTS를, 같은 녹음으로 내 말을 잘 알아듣는 STT를, 대화 기록·문서로 내 말투의 LLM을 학습시키는 데스크톱 앱. GPT-SoVITS, Whisper LoRA, Qwen3·Gemma 3 QLoRA를 고르기 → 다듬기 → 학습 → 써보기 4단계 하나로 묶었습니다.</div>
+          <div class="desc">학습이 끝나면 학습에 안 쓴 데이터로 전후를 비교합니다. TTS는 중간 결과마다 발음 오류와 목소리 유사도를 재서 과적합된 마지막 결과 대신 더 나은 체크포인트를 추천하고, STT는 틀린 글자 비율을, LLM은 같은 질문의 답을 학습 전후로 나란히 보여 줍니다.</div>
           <div class="chips-s"><span>FastAPI</span><span>GPT-SoVITS</span><span>Whisper · PEFT</span><span>QLoRA</span><span>pywebview</span></div>
           <div class="more">자세히 보기 →</div>
         </div>
@@ -1119,7 +1119,7 @@ dialog::backdrop{background:rgba(22,32,44,.45);backdrop-filter:blur(3px)}
 </template>
 
 <template id="d-studio" data-title="학습 스튜디오 · Train Studio">
-  <p class="sum">오픈소스 TTS·STT·LLM을 누구나 내 데이터로 학습시키게 하는 데스크톱 앱 (alpha)</p>
+  <p class="sum">음성 합성(TTS)·음성 인식(STT)·대화 모델(LLM)을 누구나 내 데이터로 학습시키게 하는 데스크톱 앱 (alpha)</p>
   <dl class="facts">
     <div><dt>역할</dt><dd>1인 설계·구현</dd></div>
     <div><dt>기간</dt><dd>2026.12 – 진행 중</dd></div>
@@ -1127,7 +1127,13 @@ dialog::backdrop{background:rgba(22,32,44,.45);backdrop-filter:blur(3px)}
     <div><dt>기술</dt><dd>Python · FastAPI · pywebview · faster-whisper · GPT-SoVITS v2Pro · BS-RoFormer · XTTS v2 · CosyVoice 2 · F5-TTS · transformers · PEFT (LoRA/QLoRA) · bitsandbytes · safetensors · gguf · pytest</dd></div>
   </dl>
   <h5>프로젝트 개요</h5>
-  <p>녹음 파일을 넣으면 내 목소리로 말하는 TTS 모델이, 대화 기록이나 문서를 넣으면 내 말투의 LLM이 나오는 데스크톱 앱입니다. 모델 종류마다 <strong>고르기 → 다듬기 → 학습 → 써보기</strong> 4단계가 같고, 용어 대신 "빠른 복제 / 고품질 학습"처럼 목적으로 고릅니다. 학습한 모델은 OpenAI와 같은 모양의 로컬 API로 다른 프로그램에서 부를 수 있습니다.</p>
+  <p>모델 종류마다 탭이 하나씩 있습니다.</p>
+  <ul style="margin-top:12px">
+    <li><strong>TTS</strong> — 녹음 파일을 넣으면 내 목소리로 말하는 모델 (GPT-SoVITS v2Pro, XTTS v2, CosyVoice 2, F5-TTS)</li>
+    <li><strong>STT</strong> — 같은 녹음으로 Whisper large-v3-turbo에 내 목소리·말버릇·자주 쓰는 단어를 가르친 받아쓰기 모델</li>
+    <li><strong>LLM</strong> — 카톡 대화, Q&amp;A 시트, PDF·Word 문서로 학습한 내 말투·내 지식의 대화 모델 (Qwen3, Gemma 3, 직접 추가한 Hugging Face 모델)</li>
+  </ul>
+  <p style="margin-top:12px">세 탭 모두 <strong>고르기 → 다듬기 → 학습 → 써보기</strong> 4단계가 같고, 용어 대신 "빠른 복제 / 고품질 학습"처럼 목적으로 고릅니다. 학습한 모델은 OpenAI와 같은 모양의 로컬 API(TTS·받아쓰기·대화)로 다른 프로그램에서 부를 수 있고, LLM은 GGUF로 내보내 Ollama에서 바로 씁니다.</p>
   <div class="shots ov-shots c2">
     <figure><img loading="lazy" src="img/train-studio-training.png" alt="학습 화면"><figcaption>학습 중 · 단계, 남은 시간, GPU 사용량, 실시간 지표</figcaption></figure>
     <figure><img loading="lazy" src="img/train-studio-try.png" alt="써보기와 추천"><figcaption>써보기 · 중간 결과 비교와 "더 학습할지" 추천</figcaption></figure>
@@ -1142,7 +1148,7 @@ dialog::backdrop{background:rgba(22,32,44,.45);backdrop-filter:blur(3px)}
     <div class="arch-row"><div class="an side"><b>① 모델 파일</b><span>HF 커밋 고정 · SHA-256 확인</span></div><div class="an side"><b>② 실행 환경</b><span>모델별 venv · 버전 고정</span></div><div class="an side"><b>③ 학습 작업자</b><span>별도 프로세스 · 표준 출력 이벤트</span></div><div class="an side"><b>④ 말하기</b><span>모델을 띄워 둔 프로세스 하나</span></div></div>
   </div>
   <p class="arch-note">새 모델을 붙일 때 화면 코드는 고치지 않고 어댑터 네 칸만 채웁니다. GPT-SoVITS와 Whisper는 실제 모델로 끝까지 확인했고, XTTS·CosyVoice·F5-TTS와 LLM 탭은 대역 모듈로만 검증한 단계입니다.</p>
-  <h5>결과</h5>
+  <h5>결과 <small style="font-size:13px;font-weight:500;color:var(--text-3)">· TTS(GPT-SoVITS) 실측</small></h5>
   <div class="nums">
     <div><b>0.57 → 0.84</b><span>목소리 유사도, 학습 전 → 추천 체크포인트 (448문장 · 39분 녹음)</span></div>
     <div><b>0.84 vs 0.62</b><span>추천 체크포인트 vs 마지막 결과. 끝까지 학습한 모델이 과적합</span></div>
