@@ -145,6 +145,12 @@ h1,h2,h3,h4{text-wrap:balance;letter-spacing:-.02em}
 .c-heal{background:linear-gradient(160deg,#ece8fb,#dcd6f3)}
 .c-evi{background:linear-gradient(160deg,#eef1f5,#dde3eb)}
 .c-studio{background:linear-gradient(160deg,#e5f0ee,#cfe3df)}
+.c-preset{background:linear-gradient(160deg,#ecebf7,#d9d7ee)}
+.cover .shot.term{background:#14161f;display:flex;flex-direction:column}
+.term .bar{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.06)}
+.term .bar i{width:9px;height:9px;border-radius:50%;background:#3a3e4c}
+.term pre{margin:0;padding:12px 16px 16px;font-family:var(--mono);font-size:11.5px;line-height:1.65;color:#aab1c2;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left}
+.term .p{color:#7c86ff}.term .c{color:#e8eaf0}.term .ok{color:#5fd39a}.term .h{color:#6b7285}
 .flow-mini{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px;font-size:14px}
 .flow-mini span{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-weight:600}
 .flow-mini span.k{border-color:var(--accent);color:var(--accent)}
@@ -400,10 +406,11 @@ dialog::backdrop{background:rgba(22,32,44,.45);backdrop-filter:blur(3px)}
     <nav class="jump" aria-label="프로젝트 분류">
       <a href="#g-llm">LLM · 음성 에이전트 <b>5</b></a>
       <a href="#g-train">모델 학습 도구 <b>1</b></a>
+      <a href="#g-gamedev">게임 개발 파이프라인 <b>1</b></a>
       <a href="#g-backend">백엔드 · 인프라 <b>1</b></a>
       <a href="#g-vision">비전 AI <b>1</b></a>
       <a href="#g-desktop">데스크톱 앱 <b>2</b></a>
-      <a href="#g-more">그 밖의 작업 <b>3</b></a>
+      <a href="#g-more">그 밖의 작업 <b>2</b></a>
     </nav>
 
     <!-- ===== LLM · 음성 에이전트 ===== -->
@@ -521,6 +528,39 @@ dialog::backdrop{background:rgba(22,32,44,.45);backdrop-filter:blur(3px)}
       </button>
     </div>
 
+    <!-- ===== GAME DEV PIPELINE ===== -->
+    <div class="group" id="g-gamedev">
+      <div class="group-head"><h3>게임 개발 파이프라인</h3><p>AI 에이전트가 게임을 만들고 스스로 확인하게 하는 도구</p></div>
+      <button class="card wide" data-open="preset" type="button">
+        <div class="cover c-preset">
+          <div class="row"><span>godot-ai-game-preset</span><span>Godot · AI Pipeline</span></div>
+          <div class="shot term" role="img" aria-label="에이전트가 새 게임을 만들고 테스트를 돌린 터미널 출력"><div class="bar"><i></i><i></i><i></i></div><pre><span class="p">&gt;</span> <span class="c">python -I tools/new_game.py create games/demo --name Demo</span>
+created games\demo: 83 kit files + project files, stub game in src/game/
+<span class="p">&gt;</span> <span class="c">tools\test.ps1</span>
+<span class="h">== unit tests ==</span>
+<span class="ok">ok</span>    test_kit.gd::test_template_adapter_nodes_have_details
+<span class="ok">ok</span>    test_kit.gd::test_json_edit_scalars_keep_formatting
+<span class="ok">ok</span>    test_kit.gd::test_json_edit_grid_keeps_layout
+<span class="ok">ok</span>    test_kit.gd::test_json_edit_lists
+4 passed, 0 failed
+<span class="h">== smoke run (120 frames, headless) ==</span>
+smoke ok
+<span class="ok">RESULT: PASS</span>
+<span class="p">&gt;</span> <span class="c">python -I tools/studio.py inbox</span>
+open requests: 0</pre></div>
+        </div>
+        <div class="body">
+          <div class="cat">PERSONAL / GAME DEV TOOLING · OPEN SOURCE</div>
+          <h3>AI 게임 개발 프리셋</h3>
+          <div class="tag-line">AI 에이전트와 게임을 만드는 Godot 4.7 프리셋.</div>
+          <div class="desc">에이전트는 게임 화면을 볼 수 없다는 문제에서 출발했습니다. 테스트, 장면 스크린샷, 타이틀부터 엔딩까지 자동 플레이, 빌드한 exe 실행까지 명령 한 줄로 돌려 에이전트가 결과를 직접 확인합니다.</div>
+          <div class="desc">사람은 에디터 안의 Studio 도크에서 장면별로 보고 "AI 요청"을 남기고, 에이전트가 그 요청함을 읽어 처리합니다. 음악·초상화·배경·효과음은 로컬 ComfyUI로 만듭니다.</div>
+          <div class="chips-s"><span>Godot 4.7</span><span>GDScript</span><span>Python</span><span>ComfyUI</span><span>ACE-Step</span><span>SDXL</span></div>
+          <div class="more">자세히 보기 →</div>
+        </div>
+      </button>
+    </div>
+
     <!-- ===== BACKEND ===== -->
     <div class="group" id="g-backend">
       <div class="group-head"><h3>백엔드 · 인프라</h3><p>모델이 서비스로 돌아가게 만드는 일</p></div>
@@ -608,13 +648,6 @@ dialog::backdrop{background:rgba(22,32,44,.45);backdrop-filter:blur(3px)}
           <p>친구들이 방 코드로 들어와 마피아·라이어 게임·원카드·윷놀이·TRPG 등 12종을 함께 하는 실시간 웹 게임 테이블. 서버가 사회자·딜러·알까기 물리 계산을 맡고 모두에게 같은 상태를 보냅니다.</p>
           <p style="font-size:13px;color:var(--text-3)">React · TypeScript · Socket.IO · Express</p>
           <a href="https://github.com/Eastar0102/PartyGame-table" target="_blank" rel="noopener">GitHub →</a>
-        </div>
-        <div class="acard">
-          <div class="cat">GAME DEV / AI PIPELINE</div>
-          <h4>AI 게임 개발 프리셋</h4>
-          <p>AI 코딩 에이전트와 게임을 만드는 Godot 4 템플릿. 타이틀부터 엔딩까지 자동 플레이 테스트, 퍼즐 솔버 검증, ComfyUI로 BGM·그림 생성, itch.io 배포 스크립트, 장면별 확인용 에디터 플러그인까지. 퍼즐 게임 19레벨로 시험했습니다.</p>
-          <p style="font-size:13px;color:var(--text-3)">Godot 4 · GDScript · ComfyUI · ACE-Step</p>
-          <span class="off">비공개 저장소</span>
         </div>
         <div class="acard">
           <div class="cat">2D ANIMATION / PROTOTYPE</div>
@@ -1175,6 +1208,44 @@ dialog::backdrop{background:rgba(22,32,44,.45);backdrop-filter:blur(3px)}
     <p><b>원인</b>대기열에서 아직 시작하지 않은 작업을 취소하면 그 작업을 만든 모델에 알리지 않아, 지울 수도 이어 할 수도 없는 상태가 됐습니다.</p>
     <p><b>해결</b>프로그램 전체를 다시 검토해 취소를 소유자에게 전하게 하고, 준비 중 취소된 작업이 시작되지 않게 했습니다.</p>
     <p class="r"><b>결과</b>작업 상태와 모델 상태가 어긋나지 않음</p></div>
+</template>
+
+<template id="d-preset" data-title="AI 게임 개발 프리셋 · godot-ai-game-preset">
+  <p class="sum">AI 코딩 에이전트(Claude Code)와 함께 게임을 만들기 위한 Godot 4.7 프리셋 (오픈소스)</p>
+  <dl class="facts">
+    <div><dt>역할</dt><dd>1인 설계·구현</dd></div>
+    <div><dt>기간</dt><dd>2026.11 – 진행 중</dd></div>
+    <div><dt>환경</dt><dd>Windows · Godot 4.7 · 로컬 ComfyUI · 오픈소스 (Apache-2.0)</dd></div>
+    <div><dt>기술</dt><dd>Godot 4.7 · GDScript · EditorPlugin · Python · PowerShell · ComfyUI API · ACE-Step 1.5 · SDXL · numpy · scipy · ffmpeg · butler(itch.io)</dd></div>
+    <div><dt>링크</dt><dd><a href="https://github.com/Eastar0102/godot-ai-game-preset" target="_blank" rel="noopener">GitHub</a></dd></div>
+  </dl>
+  <h5>개발 배경</h5>
+  <p>AI 에이전트에게 게임을 맡기면 두 가지가 막혔습니다. 에이전트는 <strong>게임 화면을 볼 수 없어서</strong> 코드를 고치고 "될 것 같다"로 끝나기 쉬웠고, 사람의 피드백은 대화창에 흩어져 어느 장면 이야기인지, 처리됐는지 남지 않았습니다. 게임을 새로 시작할 때마다 메뉴·설정·현지화·사운드·빌드 스크립트를 다시 만드는 일도 반복됐습니다. 이 셋을 도구로 묶어 새 게임마다 한 번에 복사해 쓰는 프리셋으로 만들었습니다.</p>
+  <h5>구조</h5>
+  <div class="arch">
+    <div class="arch-lbl">사람과 에이전트가 일하는 흐름</div>
+    <div class="arch-row"><div class="an"><b>Studio 도크</b><span>장면 선택 · 플레이 · AI 요청</span></div><i>→</i><div class="an k"><b>요청함</b><span>studio.py inbox</span></div><i>→</i><div class="an"><b>코드 · data 수정</b><span>에이전트</span></div><i>→</i><div class="an k"><b>스스로 확인</b><span>test · shot · playtest · build</span></div><i>→</i><div class="an"><b>답변 · 상태</b><span>도크에 표시 → 사람이 확인</span></div></div>
+    <div class="arch-lbl">프리셋이 새 게임에 주는 것</div>
+    <div class="arch-row"><div class="an side"><b>키트</b><span>new_game.py create / sync</span></div><div class="an side"><b>게임 뼈대</b><span>메뉴 · 설정 · 한/영 · 사운드 · 핫리로드</span></div><div class="an side"><b>AI 에셋</b><span>음악 · 초상화 · 배경 · 효과음</span></div><div class="an side"><b>빌드 · 배포</b><span>Windows · Web · itch.io</span></div></div>
+  </div>
+  <p class="arch-note">게임마다 다른 것은 Studio 어댑터 하나, data JSON, 에셋 레시피 JSON으로만 채우고 키트 코드는 고치지 않습니다. 퍼즐·비주얼 노벨 게임을 만들며 시험했습니다.</p>
+  <h5>주요 구현</h5>
+  <ul>
+    <li><strong>Studio 에디터 플러그인</strong> — 게임 흐름을 장면 트리로 보여 주고, 장면마다 스크린샷·작업 상태·메모·AI 요청을 남깁니다. 더블클릭하면 실행 중인 게임이 재시작 없이 그 장면으로 이동합니다. 게임과는 Godot 디버거 통로로 상태와 이동 명령을 주고받습니다.</li>
+    <li><strong>편집 칸 선언</strong> — 장면마다 편집기를 만들지 않고 어댑터가 칸(text·number·choice·bool·grid·list)을 선언하면 도크가 입력 UI를 그립니다. 값은 data JSON에 쓰되 <strong>손으로 쓴 형식은 그대로 두고 그 값만</strong> 바꾸며, 실행 중인 게임이 0.5초 안에 다시 읽어 바로 보입니다.</li>
+    <li><strong>에이전트용 확인 도구</strong> — 단위 테스트 + 헤드리스 스모크, 원하는 장면·대사·레벨까지 가서 찍는 스크린샷, 실제 입력으로 타이틀부터 엔딩까지 도는 자동 플레이(되돌리기·재시작·일시정지, 에러, 프레임 시간 확인). 퍼즐은 솔버의 해답을 입력으로 넣어 모든 레벨을 실제로 풀어 봅니다.</li>
+    <li><strong>로컬 AI 에셋</strong> — ComfyUI에 워크플로를 보내고 후처리합니다. 음악은 ACE-Step으로 만든 뒤 <strong>4/4 마디 단위로 잘라 이음매를 크로스페이드</strong>해 끊김 없는 루프로 만들고 음량을 -18 dBFS로 맞춥니다. 초상화는 기본 그림 하나에서 표정은 머리만, 의상은 머리를 남기고 나머지를 다시 그려 얼굴과 몸이 일치합니다.</li>
+    <li><strong>키트 동기화</strong> — <code>new_game.py create</code>가 키트 83개 파일과 시작 파일을 복사해 바로 테스트를 통과하는 빈 게임을 만들고, 키트를 고치면 <code>sync</code>로 게임 코드·data는 건드리지 않고 키트만 갱신합니다.</li>
+  </ul>
+  <h5>문제 해결</h5>
+  <div class="issue"><h6>에디터에서는 되는데 내보낸 게임에서만 문제가 생김</h6>
+    <p><b>원인</b>릴리스 빌드는 해제된 노드를 호출하면 에디터와 달리 바로 종료되고, 웹 빌드는 실행 중에 추가한 오디오 버스에서 소리가 나지 않았습니다.</p>
+    <p><b>해결</b>오디오 버스를 설정 파일에 미리 정의하고 오토로드는 해제하지 않도록 규칙으로 정했습니다. 빌드 스크립트가 <strong>내보낸 exe를 직접 실행해 스크린샷을 찍고 처음부터 끝까지 플레이</strong>하게 했습니다.</p>
+    <p class="r"><b>결과</b>에디터에서 보이지 않는 문제를 배포 전에 빌드 단계에서 잡음</p></div>
+  <div class="issue"><h6>사람의 수정 요청이 대화 속에 묻힘</h6>
+    <p><b>원인</b>"이 대사 더 짧게" 같은 피드백이 어느 장면 이야기인지, 처리됐는지가 대화 기록에만 남았습니다.</p>
+    <p><b>해결</b>요청을 장면별 파일(<code>studio/items/&lt;장면&gt;.json</code>)에 저장하고, 에이전트는 <code>studio.py inbox → reply</code>로 처리 결과를 남기게 했습니다. 장면 id를 순서가 아닌 이름으로 정해 장면 순서를 바꿔도 기록이 따라갑니다.</p>
+    <p class="r"><b>결과</b>요청 · 처리 · 확인이 장면별로 git에 남음</p></div>
 </template>
 
 <template id="d-evirev" data-title="EviRevBench">
